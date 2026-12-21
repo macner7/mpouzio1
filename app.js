@@ -51,7 +51,7 @@ const lexicon={'Πού και πότε παραδίδετε;':'Where and when do
  'Εκτύπωση σε ρούχα':'Garment printing','Κέντημα':'Embroidery','Ρούχα για επιχειρήσεις & ομάδες':'Teams & businesses','Προσφορά για την ομάδα ↗':'Get a team quote ↗',
  'Πώς γίνεται η παραγγελία;':'How do I order?','Τι αρχείο χρειάζεται;':'Which file should I use?',
  'Επιλεγμένα έργα.':'Selected work.','Έξι σχέδια σε ψηφιακές μακέτες.':'Six designs shown as digital mockups.',
- '03 / ΕΠΙΚΟΙΝΩΝΙΑ':'03 / CONTACT','Ζήτησε προσφορά':'Get a quote','ή γράψε μας':'or say hello','Γενική ερώτηση':'General question','Μήνυμα':'Message','Γράψε μας την ερώτησή σου…':'Write your question…','Θες απλώς να μιλήσουμε;':'Prefer to talk?','Αίτημα':'Request','Προσφορά':'Quote','Παραγγελία προς επιβεβαίωση':'Order pending confirmation','Ενδιαφέρομαι για':'Service','Εκτύπωση':'Printing','Ρούχα για ομάδα ή επιχείρηση':'Teamwear or workwear','Τεμάχια':'Quantity','Τι θέλεις να φτιάξουμε;':'Tell us about your project','Στείλε αίτημα ↗':'Send request ↗','Συνέχεια σε email':'Continue by email','Πάνω ↑':'Top ↑',
+ '03 / ΕΠΙΚΟΙΝΩΝΙΑ':'03 / CONTACT','Ζήτησε προσφορά':'Get a quote','ή γράψε μας':'or say hello','Γενική ερώτηση':'General question','Μήνυμα':'Message','Γράψε μας την ερώτησή σου…':'Write your question…','Θες απλώς να μιλήσουμε;':'Prefer to talk?','Αίτημα':'Request','Προσφορά':'Quote','Παραγγελία προς επιβεβαίωση':'Order pending confirmation','Ενδιαφέρομαι για':'Service','Εκτύπωση':'Printing','Ρούχα για ομάδα ή επιχείρηση':'Teamwear or workwear','Τεμάχια':'Quantity','Τι θέλεις να φτιάξουμε;':'Tell us about your project','Στείλε αίτημα ↗':'Send request ↗','Συνέχεια σε email':'Continue by email',
  'Διάλεξε PNG, JPG ή WebP έως 5 MB':'Choose PNG, JPG or WebP up to 5 MB','Το αρχείο δεν διαβάζεται.':'Cannot read file.',
  'Αντιγραφή αιτήματος':'Copy request','Αντιγραφή μηνύματος':'Copy message','Κινητό':'Mobile','Σταθερό':'Landline'
 }
@@ -99,7 +99,7 @@ languageButtons.forEach(b=>b.onclick=()=>{
 $('#lang').addEventListener('click',updatePicker)
 
 function translateLabels(){
- const labels={'Αριστερά':'Left','Δεξιά':'Right','Κλείσιμο':'Close','Προηγούμενη':'Previous','Επόμενη':'Next','Τύπος ρούχου':'Garment type','Γραμματοσειρά':'Font','Μαύρο':'Black','Εκρού':'Ivory','Ροζ':'Pink','Σιέλ':'Sky blue','Πράσινο':'Green','Διαδραστικό T-shirt τριών διαστάσεων':'Interactive 3D T-shirt'}
+ const labels={'Επιστροφή στην αρχή':'Back to top','Αριστερά':'Left','Δεξιά':'Right','Κλείσιμο':'Close','Προηγούμενη':'Previous','Επόμενη':'Next','Τύπος ρούχου':'Garment type','Γραμματοσειρά':'Font','Μαύρο':'Black','Εκρού':'Ivory','Ροζ':'Pink','Σιέλ':'Sky blue','Πράσινο':'Green','Διαδραστικό T-shirt τριών διαστάσεων':'Interactive 3D T-shirt'}
  document.querySelectorAll('[aria-label]').forEach(el=>{
   const original=el.dataset.label||el.ariaLabel
   if(!labels[original])return
@@ -158,3 +158,20 @@ function near(){if($('#studio').getBoundingClientRect().top<innerHeight+180)star
 watch.observe($('#studio'));window.addEventListener('scroll',near,{passive:true})
 
 
+
+{
+ const topLink=document.getElementById('backTop')
+ const protectedAreas=document.querySelectorAll('#quote form,.tools,.pager,.credit,.direct')
+ function syncTop(){
+  const r=topLink.getBoundingClientRect()
+  const overlap=Array.from(protectedAreas).some(el=>{
+   const b=el.getBoundingClientRect()
+   return b.left<r.right&&b.right>r.left&&b.top<r.bottom&&b.bottom>r.top
+  })
+  topLink.classList.toggle('visible',scrollY>=innerHeight*.9&&!overlap)
+ }
+ addEventListener('scroll',syncTop,{passive:true})
+ addEventListener('resize',syncTop)
+ new ResizeObserver(syncTop).observe(document.body)
+ syncTop()
+}
